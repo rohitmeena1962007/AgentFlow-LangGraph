@@ -41,16 +41,41 @@ CUSTOM_CSS = """
   --accent: #d9481f; --accent-hover: #bf3b16; --accent-soft: #fdf0eb; --accent-border: #f3c4b5;
 }
 
-html, body, .stApp, [data-testid="stAppViewContainer"] {
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   background-color: var(--canvas-bg) !important;
   color: var(--ink) !important;
 }
-[data-testid="stHeader"] { background: rgba(245, 242, 235, 0.85) !important; backdrop-filter: blur(8px); }
-[data-testid="stHeader"] button, [data-testid="stToolbar"] button,
-[data-testid="stSidebarCollapseButton"] button, [data-testid="collapsedControl"] button { color: var(--ink) !important; }
+
+/* Top Streamlit header bar: match warm canvas & ensure icons stay dark and visible */
+[data-testid="stHeader"] {
+  background: rgba(245, 242, 235, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(226, 220, 208, 0.65);
+}
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] a,
+[data-testid="stToolbar"] button,
+[data-testid="stToolbar"] a,
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="collapsedControl"] button {
+  color: var(--ink) !important;
+}
+[data-testid="stHeader"] svg,
+[data-testid="stToolbar"] svg {
+  fill: var(--ink) !important;
+  color: var(--ink) !important;
+}
 [data-testid="stDecoration"] { background: var(--accent) !important; height: 2px !important; }
-.block-container { padding: 1.5rem 2rem 5.5rem 2rem !important; max-width: 1360px !important; }
+
+/* Generous top & bottom padding so nothing clips under top header or bottom chat input */
+.block-container {
+  padding-top: 4.1rem !important;
+  padding-bottom: 7rem !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  max-width: 1360px !important;
+}
 
 [data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label,
 [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
@@ -75,25 +100,25 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   font-family: 'IBM Plex Mono', monospace !important; background: #252320 !important;
   color: #f6b29a !important; border: 1px solid #35322d; border-radius: 5px; padding: 1px 5px;
 }
-[data-testid="stSidebar"] hr { border-color: var(--rail-border) !important; margin: 0.9rem 0 !important; }
+[data-testid="stSidebar"] hr { border-color: var(--rail-border) !important; margin: 0.75rem 0 !important; }
 
-.af-rail-brand { display: flex; align-items: center; gap: 10px; padding: 0.15rem 0 0.75rem 0; }
+.af-rail-brand { display: flex; align-items: center; gap: 10px; padding: 0.1rem 0 0.65rem 0; }
 .af-rail-mark {
   width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: #fff !important;
   display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 800; flex-shrink: 0;
 }
-.af-rail-title { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff !important; line-height: 1.1; }
-.af-rail-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; color: var(--rail-muted) !important; letter-spacing: 0.04em; margin-top: 2px; }
+.af-rail-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff !important; line-height: 1.1; }
+.af-rail-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; color: var(--rail-muted) !important; letter-spacing: 0.04em; margin-top: 2px; }
 .af-rail-label {
-  font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--rail-muted) !important; margin: 0.85rem 0 0.4rem 0;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--rail-muted) !important; margin: 0.7rem 0 0.35rem 0;
 }
-.af-rail-card { background: var(--rail-surface); border: 1px solid var(--rail-border); border-radius: 10px; padding: 0.7rem 0.85rem; margin-bottom: 0.65rem; }
-.af-rail-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; font-weight: 600; }
+.af-rail-card { background: var(--rail-surface); border: 1px solid var(--rail-border); border-radius: 10px; padding: 0.65rem 0.8rem; margin-bottom: 0.55rem; }
+.af-rail-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.77rem; font-weight: 600; }
 .af-status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 .af-dot-live { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
 .af-dot-down { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.7); }
-.af-meter-track { width: 100%; height: 4px; background: #2c2a27; border-radius: 999px; margin-top: 8px; overflow: hidden; }
+.af-meter-track { width: 100%; height: 4px; background: #2c2a27; border-radius: 999px; margin-top: 7px; overflow: hidden; }
 .af-meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
 [data-testid="stSidebar"] [data-testid="stForm"] { background: var(--rail-surface) !important; border: 1px solid var(--rail-border) !important; border-radius: 10px !important; padding: 0.85rem !important; }
@@ -127,7 +152,7 @@ div[data-baseweb="popover"] li:hover { background: var(--accent-soft) !important
 .af-topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: 12px;
-  padding: 0.78rem 1.05rem; margin-bottom: 1.05rem;
+  padding: 0.72rem 1.05rem; margin-bottom: 0.95rem;
 }
 .af-topbar-left { display: flex; align-items: center; gap: 10px; }
 .af-topbar-icon {
@@ -144,22 +169,56 @@ div[data-baseweb="popover"] li:hover { background: var(--accent-soft) !important
 }
 .af-chip-accent { color: var(--accent) !important; background: var(--accent-soft); border-color: var(--accent-border); font-weight: 600; }
 
-.af-welcome { background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.3rem 1.45rem; margin-bottom: 0.9rem; }
-.af-welcome-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent) !important; margin-bottom: 0.35rem; }
-.af-welcome-heading { font-size: 1.3rem; font-weight: 750; color: var(--ink) !important; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-.af-welcome-copy { font-size: 0.88rem; color: var(--ink-sec) !important; line-height: 1.5; }
+.af-welcome { background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.2rem 1.35rem; margin-bottom: 0.85rem; }
+.af-welcome-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent) !important; margin-bottom: 0.3rem; }
+.af-welcome-heading { font-size: 1.28rem; font-weight: 750; color: var(--ink) !important; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+.af-welcome-copy { font-size: 0.87rem; color: var(--ink-sec) !important; line-height: 1.5; }
 
+/* Starter Cards: uniform height, true left alignment, full text wrap (no ellipsis truncation) */
 div[class*="st-key-starter_"] .stButton button {
-  text-align: left !important; justify-content: flex-start !important; background: var(--card-bg) !important;
-  color: var(--ink) !important; border: 1px solid var(--border-warm) !important; border-radius: 12px !important;
-  padding: 0.85rem 1rem !important; margin-bottom: 0.35rem; transition: all 0.16s ease !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  background: var(--card-bg) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-warm) !important;
+  border-radius: 12px !important;
+  padding: 0.85rem 1rem !important;
+  min-height: 86px !important;
+  height: auto !important;
+  margin-bottom: 0.35rem;
+  white-space: normal !important;
+  transition: all 0.16s ease !important;
+}
+div[class*="st-key-starter_"] .stButton button > div,
+div[class*="st-key-starter_"] .stButton button [data-testid="stMarkdownContainer"] {
+  width: 100% !important;
+  text-align: left !important;
 }
 div[class*="st-key-starter_"] .stButton button:hover {
   border-color: var(--accent) !important; background: #fffdfb !important;
   box-shadow: 0 6px 16px rgba(217, 72, 31, 0.09); transform: translateY(-1px);
 }
-div[class*="st-key-starter_"] .stButton button p { text-align: left !important; color: var(--ink) !important; font-size: 0.85rem !important; line-height: 1.42 !important; margin: 0 !important; }
-div[class*="st-key-starter_"] .stButton button strong { font-family: 'IBM Plex Mono', monospace !important; font-size: 0.72rem !important; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent) !important; }
+div[class*="st-key-starter_"] .stButton button p {
+  text-align: left !important;
+  color: var(--ink) !important;
+  font-size: 0.84rem !important;
+  line-height: 1.42 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  margin: 0 !important;
+}
+div[class*="st-key-starter_"] .stButton button strong {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.71rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+  display: inline-block;
+  margin-bottom: 4px;
+}
 
 .af-user-row { display: flex; justify-content: flex-end; margin: 0.55rem 0 0.85rem 0; }
 .af-user-bubble {
@@ -187,26 +246,26 @@ div[class*="st-key-starter_"] .stButton button strong { font-family: 'IBM Plex M
 [data-testid="stMain"] table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin: 0.65rem 0; }
 [data-testid="stMain"] th { background: var(--canvas-bg) !important; color: var(--ink) !important; font-weight: 700; text-align: left; }
 [data-testid="stMain"] th, [data-testid="stMain"] td { border: 1px solid var(--border-warm); padding: 7px 10px; color: var(--ink) !important; }
-[data-testid="stMain"] [data-testid="stExpander"] { background: #faf8f3 !important; border: 1px solid var(--border-warm) !important; border-radius: 9px !important; margin-top: 0.65rem; }
-[data-testid="stMain"] [data-testid="stExpander"] summary { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 600; color: var(--ink-sec) !important; }
+[data-testid="stMain"] [data-testid="stExpander"] { background: #faf8f3 !important; border: 1px solid var(--border-warm) !important; border-radius: 9px !important; margin-top: 0.6rem; }
+[data-testid="stMain"] [data-testid="stExpander"] summary { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--ink-sec) !important; }
 
-/* Right Inspector */
-.af-inspector { background: var(--panel-bg); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1rem 1.05rem; margin-bottom: 0.85rem; }
-.af-insp-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.65rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-warm); }
-.af-insp-title { font-size: 0.9rem; font-weight: 700; color: var(--ink) !important; }
-.af-insp-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; font-weight: 600; color: var(--ink-sec) !important; background: var(--card-bg); border: 1px solid var(--border-warm); padding: 2px 7px; border-radius: 5px; }
-.af-kv { margin-bottom: 0.68rem; }
-.af-kv-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted) !important; margin-bottom: 2px; }
-.af-kv-val { font-size: 0.84rem; font-weight: 600; color: var(--ink) !important; line-height: 1.38; }
-.af-kv-mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; }
-.af-insp-divider { border-top: 1px solid var(--border-warm); margin: 0.8rem 0; }
+/* Right Inspector (compact so it fits comfortably on laptop screens) */
+.af-inspector { background: var(--panel-bg); border: 1px solid var(--border-warm); border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+.af-insp-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.55rem; margin-bottom: 0.65rem; border-bottom: 1px solid var(--border-warm); }
+.af-insp-title { font-size: 0.88rem; font-weight: 700; color: var(--ink) !important; }
+.af-insp-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; font-weight: 600; color: var(--ink-sec) !important; background: var(--card-bg); border: 1px solid var(--border-warm); padding: 2px 7px; border-radius: 5px; }
+.af-kv { margin-bottom: 0.55rem; }
+.af-kv-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted) !important; margin-bottom: 1px; }
+.af-kv-val { font-size: 0.82rem; font-weight: 600; color: var(--ink) !important; line-height: 1.35; }
+.af-kv-mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; }
+.af-insp-divider { border-top: 1px solid var(--border-warm); margin: 0.65rem 0; }
 .af-doc-row {
   display: flex; align-items: center; gap: 7px; background: var(--card-bg);
-  border: 1px solid var(--border-warm); border-radius: 8px; padding: 6px 9px; margin-bottom: 6px;
-  font-size: 0.79rem; font-weight: 500; color: var(--ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid var(--border-warm); border-radius: 8px; padding: 5px 8px; margin-bottom: 5px;
+  font-size: 0.77rem; font-weight: 500; color: var(--ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.af-skill-row { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--ink-sec) !important; padding: 3px 0; }
-.af-skill-star { color: var(--accent) !important; font-size: 0.82rem; }
+.af-skill-row { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--ink-sec) !important; padding: 2px 0; }
+.af-skill-star { color: var(--accent) !important; font-size: 0.8rem; }
 
 [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] { background: var(--card-bg) !important; border: 1px dashed var(--border-strong) !important; border-radius: 10px !important; }
 [data-testid="stMain"] [data-testid="stFileUploaderDropzone"] button { background: var(--canvas-bg) !important; color: var(--ink) !important; border: 1px solid var(--border-strong) !important; }
@@ -215,13 +274,49 @@ div[class*="st-key-starter_"] .stButton button strong { font-family: 'IBM Plex M
 }
 [data-testid="stAlert"] { background: var(--card-bg) !important; border: 1px solid var(--border-warm) !important; border-left: 3px solid var(--accent) !important; border-radius: 10px !important; color: var(--ink) !important; }
 
-/* Bottom Composer */
-[data-testid="stBottom"], [data-testid="stBottom"] > div { background: linear-gradient(180deg, rgba(245, 242, 235, 0) 0%, rgba(245, 242, 235, 0.96) 35%) !important; }
-[data-testid="stChatInput"] { background: var(--card-bg) !important; border: 1px solid var(--border-strong) !important; border-radius: 14px !important; box-shadow: 0 8px 26px rgba(27, 26, 24, 0.08); }
-[data-testid="stChatInput"]:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(217, 72, 31, 0.14), 0 8px 26px rgba(27, 26, 24, 0.08) !important; }
-[data-testid="stChatInput"] textarea { color: var(--ink) !important; background: transparent !important; }
-[data-testid="stChatInput"] textarea::placeholder { color: var(--ink-muted) !important; }
-[data-testid="stChatInput"] button { background: var(--accent) !important; color: #fff !important; border-radius: 9px !important; }
+/* Bottom Composer: force crisp white input even when Streamlit OS theme is Dark */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+  background: linear-gradient(180deg, rgba(245, 242, 235, 0) 0%, rgba(245, 242, 235, 0.96) 30%, #f5f2eb 100%) !important;
+}
+[data-testid="stChatInput"] {
+  background: var(--card-bg) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(27, 26, 24, 0.08) !important;
+}
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+  background-color: var(--card-bg) !important;
+  background: var(--card-bg) !important;
+  border-color: transparent !important;
+}
+[data-testid="stChatInput"]:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(217, 72, 31, 0.14), 0 8px 24px rgba(27, 26, 24, 0.08) !important;
+}
+[data-testid="stChatInput"] textarea {
+  background-color: var(--card-bg) !important;
+  color: var(--ink) !important;
+  caret-color: var(--accent) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+  color: var(--ink-muted) !important;
+  -webkit-text-fill-color: var(--ink-muted) !important;
+  opacity: 1 !important;
+}
+[data-testid="stChatInput"] button {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-radius: 9px !important;
+}
+[data-testid="stChatInput"] button svg {
+  fill: #fff !important;
+  color: #fff !important;
+}
 [data-testid="stChatInput"] button:hover { background: var(--accent-hover) !important; }
 </style>
 """
@@ -417,10 +512,10 @@ def _render_inspector(health: dict | None, docs: list[str]) -> None:
         f'  <div class="af-kv"><div class="af-kv-label">Active Thread</div><div class="af-kv-val af-kv-mono">{safe_tid}</div></div>'
         f'  <div class="af-kv"><div class="af-kv-label">Backend Status</div><div class="af-kv-val">{status_html} · {turns_count} turn(s)</div></div>'
         f'  <div class="af-kv"><div class="af-kv-label">Last Route &amp; Timing</div><div class="af-kv-val af-kv-mono">{html.escape(last_route)} · {last_latency}</div>'
-        f'    <div class="af-kv-label" style="margin-top:3px;">Retrieval: {last_retrieval}</div></div>'
+        f'    <div class="af-kv-label" style="margin-top:2px;">Retrieval: {last_retrieval}</div></div>'
         f'  <div class="af-kv"><div class="af-kv-label">Guardrails</div><div class="af-kv-val">{html.escape(pii_status)}</div></div>'
         f'  <div class="af-insp-divider"></div>'
-        f'  <div class="af-kv-label" style="margin-bottom:6px;">Knowledge Base ({len(docs)})</div>{doc_rows}'
+        f'  <div class="af-kv-label" style="margin-bottom:5px;">Knowledge Base ({len(docs)})</div>{doc_rows}'
         f'  <div class="af-insp-divider"></div>'
         f'  <div class="af-kv-label" style="margin-bottom:4px;">Pipeline Capabilities</div>'
         f'  <div class="af-skill-row"><span class="af-skill-star">✦</span> FAISS + BM25 (RRF Fusion)</div>'
